@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrimeControl ERP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <aside class="sidebar">
+    <h2>PrimeControl</h2>
+    <nav>
+      <button class="menu active" data-page="dashboard">Dashboard</button>
+      <button class="menu" data-page="caixa">Caixa</button>
+      <button class="menu" data-page="produtos">Produtos</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header>
+      <h1>Sistema de Gestão Comercial</h1>
+      <button id="darkMode">🌙</button>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="cards">
+        <div class="card">
+          <h3>Saldo Atual</h3>
+          <p id="saldo">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h3>Total de Vendas</h3>
+          <p id="vendas">0</p>
+        </div>
+        <div class="card">
+          <h3>Produtos</h3>
+          <p id="prodCount">0</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="caixa" class="page">
+      <h2>Controle de Caixa</h2>
+      <form id="caixaForm">
+        <select id="tipo">
+          <option value="entrada">Entrada</option>
+          <option value="saida">Saída</option>
+        </select>
+        <input type="text" id="descricao" placeholder="Descrição" required>
+        <input type="number" id="valor" placeholder="Valor" required>
+        <button type="submit">Registrar</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Descrição</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody id="historico"></tbody>
+      </table>
+    </section>
+
+    <section id="produtos" class="page">
+      <h2>Gestão de Produtos</h2>
+      <form id="produtoForm">
+        <input type="text" id="produtoNome" placeholder="Nome do Produto" required>
+        <input type="number" id="produtoPreco" placeholder="Preço" required>
+        <input type="number" id="produtoQtd" placeholder="Quantidade" required>
+        <button type="submit">Adicionar</button>
+      </form>
+
+      <ul id="listaProdutos"></ul>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
